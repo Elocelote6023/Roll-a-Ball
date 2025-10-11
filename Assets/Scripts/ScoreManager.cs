@@ -1,11 +1,14 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class ScoreManager : MonoBehaviour
 {
     private int retrievedHighScore, newHighScore;
     public GameManager gm;
+
+    public TMP_Text text;
 
     private void Awake()
     {
@@ -26,15 +29,19 @@ public class ScoreManager : MonoBehaviour
                     PlayerPrefs.Save();
                     Debug.Log("Record: " + newHighScore);
 
+                    text.text = ("¡HAS GANADO!\nPuntuación: " + gm.currentTime.ToString("0") + "\nRecord: " + newHighScore);
+
                 }
                 else
                 {
                     Debug.Log("Record: " + retrievedHighScore);
+                    text.text = ("¡HAS GANADO!\nPuntuación: " + gm.currentTime.ToString("0") + "\nRecord: " + retrievedHighScore);
+
                 }
             }
             if (gm.Derrota == true)
             {
-                Debug.Log("Record: " + retrievedHighScore);
+                text.text = "¡HAS PERDIDO!\nRecord Anterior: " + retrievedHighScore;
             }
 
             Debug.Log("Puntuación actual: " + gm.currentTime.ToString("0"));

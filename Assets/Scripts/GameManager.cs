@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
@@ -9,6 +10,8 @@ public class GameManager : MonoBehaviour
     public Player p;
     public bool partidaTerminada, Vicotria, Derrota;
     public Transform padrePickups;
+
+    public TMP_Text text;
 
     // Start is called before the first frame update
     void Start()
@@ -25,7 +28,11 @@ public class GameManager : MonoBehaviour
         if (!partidaTerminada)
         {
             currentTime -= Time.deltaTime; //Restamos tiempo al contador
+
             Debug.Log(currentTime.ToString("0")); //Mostramos el tiempo restante por consola sin decimales.
+
+            text.text = currentTime.ToString("0");
+
             if (p.count >= padrePickups.childCount && currentTime > 0) //Si hemos recogido los doce items y el tiempo es mayor que cero.
             {
                 Vicotria = true;
