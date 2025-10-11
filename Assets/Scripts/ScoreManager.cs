@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class ScoreManager : MonoBehaviour
 {
-    private int retrievedHighScore, newHighScore;
+    public int retrievedHighScore, newHighScore;
     public GameManager gm;
 
     public TMP_Text text;
@@ -22,9 +22,9 @@ public class ScoreManager : MonoBehaviour
         {
             if (gm.Vicotria == true)
             {
-                if (retrievedHighScore < gm.currentTime)
+                if (retrievedHighScore < Mathf.FloorToInt(gm.currentTime))
                 {
-                    newHighScore = (int)gm.currentTime; // Conversión explícita a int
+                    newHighScore = Mathf.FloorToInt(gm.currentTime); // Conversión explícita a int
                     PlayerPrefs.SetInt("HighScore", newHighScore);
                     PlayerPrefs.Save();
                     Debug.Log("Record: " + newHighScore);
